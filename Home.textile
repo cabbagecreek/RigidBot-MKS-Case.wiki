@@ -1,0 +1,743 @@
+
+
+'''Background'''
+
+Eventually the RigidBot controller board will show its limits. If you have made a short it's almost impossible to repair or change the parts.
+
+The MKS v1.3 (and 1.4) have all the features of the RAMPS v1.4 + Arduino Mega 2560. The main difference is that the board is usable for both 12V and 24V. Whereas the RAMP v1.4 must be modified and  the power for the Arduino Mega must be delivered separately. (RAMPs usually down-steps 12v to 5v to power the Mega but when you make it 24v you eliminate that feature.
+
+The MKS v1.3 has the same size as MKS v1.2
+More about the MKS 1.1+ can be found here:
+http://reprap.org/wiki/MKS_GEN_V1.1
+
+
+'''The Case'''
+<gallery mode=packed widths=240px heights=240px>
+File:MKSv13Case.jpg|The Case with MKS board and ByeBye Board
+File:TheMKScase.jpg|The Case without boards
+File:MKSv13CaseWithLid.jpg|The MKS case with lid installed. (In background and to the left there is cable-chains)
+</gallery>
+
+<gallery mode=packed widths=240px heights=240px>
+File:ExtruderStepperDriversToByeByeBoard.jpg|Connection between MKS and ByeBye board
+File:ExtruderStepperDriversToByeByeBoard2.jpg|Just another view
+File:CableHiddenInCablechannel.jpg|The cables are hidden inside the cable-channels
+
+</gallery>
+
+
+The case will fit on the original place of the Rigidbot case. The case has been design to be used together with the ByeBye Board that makes the solution more compatible with the original RigidBot board.
+More about the ByeBye board at:
+ http://rigidtalk.com/wiki/index.php?title=BYEBYE_Board_-_community_released_cable_breakout_board
+ 
+
+The design and the use of cable-channels will swap the place of Extruder One and two. The text on ByeBye Board will not be correct. The reason for the swap is that the cable routing will look nicer.
+   
+Cables inside the case are "hidden" inside cable-channels. This will increase airflow and make the installation looks nicer
+
+
+
+
+'''Heatbed'''
+
+Heated-bed and thermistor can be installed on the ByeBye board or directly to The MKS board.
+If the heated-bed is connected directly to the MKS board the strain release/first link can be joint to a cable-chain to the heated-bed. (like this one http://www.thingiverse.com/thing:1144401)
+
+
+
+
+'''X-Gantry'''
+
+The X-Gantry can add a cable-chain with channel for X- stepper motor and X-min-Endstop. (like this one http://www.thingiverse.com/thing:1127859)
+
+
+
+
+'''Stepper Drivers'''
+
+There is two kind of common used stepper drivers.
+<gallery mode=packed widths=240px heights=240px>
+File:A4988andDRV8825.jpg|A4988(green) DRV8825(purple)
+</gallery>
+<gallery mode=packed widths=240px heights=240px>
+File:MKSwithA4988.jpg|MKS Board with A4988 stepper driver
+File:MKSwithDRV8825.jpg|MKS Board with DRV8825 stepper driver
+</gallery>
+
+<span style="color:red">
+'''Note that the trim-pot should be oriented the opposite direction on DRV8825 vs A4988. <br>
+Be sure to insert the driver with the correct orientation, or you'll need a new driver. '''
+</span>
+
+
+ 
+
+A compare between the stepper drivers can be found at:
+http://reprap.org/wiki/A4988_vs_DRV8825_Chinese_Stepper_Driver_Boards
+
+
+{| class="wikitable"
+!
+! A4988
+! DRV8825 
+|- 
+| Availability 
+| very widely available
+| widely available
+|- 
+|Approx. price
+|$6.80 / 5 pieces
+|$10 / 5 pieces  
+|-	
+|Max. theoretical current
+|2A
+|2.5A 
+|-
+|Max. microsteps
+|16
+|32 
+|-
+|PCB color
+|Green / Red
+|Purple 
+|-
+|Stepper current adjust. trimpot
+|Yes, near Dir pin
+|Yes, near En pin 
+|-
+|Typical Rs value
+|0.05 Ohm or
+0.1 Ohm or
+0.2 Ohm 	
+|0.1 Ohm 
+|-
+|Vref formula (*)
+|I_TripMax= Vref/(8*Rs)
+|I_TripMax= Vref/(5*Rs) 
+|-
+|Thermal Overload Protection
+|Yes
+|Yes 
+|-
+|PCB layers
+|2
+|4 
+|-
+|Small heatsink included
+|Almost always
+|Sometimes not 
+|-
+|Active cooling required
+|Recommended
+|Recommended 
+|-
+|IC packaging 	
+|5x5mm 28-lead QFN 	
+|9.7x6.4mm 28HTSSOP 
+|}
+
+Note that some important technical characteristics from the respective datasheets of the ICs are not directly comparable. For example, the DRV8825 is fully specified in terms of thermal characteristics, the A4988 is not. Another important characteristic that unfortunately is not directly comparable is RDSon, which is specified at different current levels in the respective IC datasheets. 
+
+
+
+
+
+'''Adjusting the stepper driver current''' 
+
+
+See these instructions: Pololu_stepper_driver_board#Tuning_motor_current. 
+https://www.youtube.com/watch?v=89BHS9hfSUk
+
+Use the USB case as ground. Solder a small pin on the case to have a solid Ground to securely connect the voltmeter.
+Temperature Overload Protection 
+It is very important to keep the stepper driver ICs below a certain temperature during printing, since both ICs feature thermal overload protection that when triggered (typically when the die reaches a temperature of around 150~160 C), shuts down the output stages i.e. halts all commands to the affected stepper and in doing so, ruins the part being printed. 
+Heatsinks 
+The MKS v1.3 has not a good solution for heat dissipation from the stepperdriver. The main heat dissipation is on the side that is encapsulated with the sockets and jumpers. It is not yet determined how much of a real impact the small aluminum heatsinks shown in the pictures above have on cooling the ICs, as both stepper driver ICs depend much more on proper PCB layout and solder pad contact (as well as proper airflow, remember!) for heat dissipation, rather than on dissipation through the top of the IC package. This is because both stepper driver ICs have an exposed metal pad under the chip that contacts the PCB and this is the "path of least resistance" for heat dissipation. The secondary path for heat dissipation is through the package leads and in this aspect the DRV8825 provides for possibly slightly better power dissipation compared to the leadless A4988. It is my understanding that dissipation through the top of the ICs is almost irrelevant here. 
+
+
+
+
+ 
+'''Stepper driver jumpers'''
+<gallery mode=packed widths=240px heights=240px>
+File:MKSstepperDriverJumpers.png|The MKS stepper driver jumpers
+</gallery>
+
+
+Pololu released the DRV8825 Stepper Motor Driver Carrier (http://www.pololu.com/catalog/product/2132 ) a while ago. It has high current and a resolution of 1/32th step. The finer stepping produces significantly less noise than when using A4988. (https://www.youtube.com/watch?v=tGd2ulVkDTM) shows an example of how much more silent it is. 
+MKS v1.3 has support for this board and you can use it by simply setting a jumper. Under each stepper driver there are 3 jumpers that can be set. 
+
+Now we concern with micro stepping settings for our chosen driver.
+{| class="wikitable"
+! A4988
+! Jumper 1
+! Jumper 2
+! Jumper 3
+|-  
+|Single Step
+|
+|
+|			
+|-
+|1/2 Step
+|Inserted
+|
+|		
+|-
+|1/4 Step
+|
+|Inserted
+|
+|-
+|1/8 Step
+|Inserted
+|Inserted
+|
+|-
+|style="background: yellow; color: black;" |1/16 Step
+|style="background: yellow; color: black;" |Inserted
+|style="background: yellow; color: black;" |Inserted
+|style="background: yellow; color: black;" |Inserted
+|}
+
+
+{| class="wikitable"
+!DRV8825
+!Jumper1
+!Jumper2
+!Jumper3
+|-
+|Single Step
+|
+|
+|
+|-
+|1/2 Step
+|Inserted
+|
+|
+|-
+|1/4 Step
+|
+|Inserted
+|
+|-
+|1/8 Step
+|Inserted
+|Inserted
+|
+|-
+|1/16 Step
+|
+|
+|Inserted
+|-
+|1/32 Step
+|Inserted
+|
+|Inserted
+|-
+|1/32 Step
+|
+|Inserted
+|Inserted
+|-
+|style="background: yellow; color: black;" |1/32 Step
+|style="background: yellow; color: black;" |Inserted
+|style="background: yellow; color: black;" |Inserted
+|style="background: yellow; color: black;" |Inserted
+|}
+
+
+The usual setting of 1/16 step for A4988  is highlighted with yellow. The same jumpersettings on DRV8825 with setup for 1/32 microstepping.
+The easy setup is to install all jumpers and adjust the firmware to the driver used.
+ 
+The X/Y/Z actually dont need a "hold torque". Actually the Z is "self holding" because of the threads.
+
+The Extruder(s) can create a backpressure that is greater then the stepper motor hold torque. This creates a "thomp" sound and you can feel the stepper motor going a step backwards/backlash. Using 1/16 microstep on the extruders increase the hold torque and reduces the backlash. 
+
+
+
+'''The Lid'''
+
+''' Still under construction'''
+The case as ducts in the lid that creates a flow over the stepper drivers.
+
+There is 2 different kind of lids
+•	Axial fan inside and duct over the stepperdrivers heatsinks for the outgoing airflow.
+•	Radial fan on the lid and 6 “fingers” pointing the airflow to the  heatsinks and the MOS fet/regulator.
+
+
+ 
+
+
+
+
+
+'''Bluetooth'''
+
+https://www.youtube.com/watch?v=uNgEZRFU4ko
+ 
+
+
+
+
+
+
+'''The Termistor connectors'''
+
+The extruder termistor cables are routed from the ByeBye board in the cablechannes and betwwen the sockets for the LCD.
+The heatbed thermistorcable is routed under the board and between the sockets for the LCD.
+
+
+
+
+
+
+
+
+ 
+'''The endstop connectors'''
+
+Here you need to pay attention. the end stops MUST be connected to the bottom most 2 connectors (if drivers are away from you). If you connect these backwards to the two upper most, you will trigger your board to power cycle, this is due to the upper most pin supplying 5v, the middle pin supplies ground and the lower is the actual signal for the end stops.
+
+You can also do as follows and make it into a 3 connector:
+
+(PICTURE of ENDSTOP CABLE to RB microswitch ===========================================================) <br>
+(PICTURE of ENDSTOP CABLE to Zprobe with +5V GND Sense ================================================) <br>
+
+Change all endstop connectors to 3 pin version even if you use only 2 wires = microswitch.
+I made all enstrop cables 3 wire and adjust at the endstop connector. This makes it possible to change the type of endstop without changing the cablepath/cablefastener/cablechain. 
+By adding a endstop cable with 3 wires to the extruder cables it is possible to change the Z endstop for a Z probe on the extruder. Z probe on the extruder can be used with or without Auto Bed level (ABL).
+ 
+
+
+
+
+
+'''The part fan connection of ByeByeBoad'''
+
+(HELP!!!! =========== How to get 2 fans from the MKS 1.3 board??)
+
+
+
+
+
+'''The Firmware''' 
+
+
+The firmware used is the latest Marlin Firmware. 
+The firmware can be downloaded here: https://github.com/MarlinFirmware/Marlin
+
+Start by reading the dokumentation for Marlin. http://reprap.org/wiki/Marlin
+
+
+
+Download the Arduino IDE from here: https://www.arduino.cc/en/Main/Software
+
+Install the USB cable ONLY!!  No 24V power
+
+Start by testing to upload the blink.ino using this build-in example guide: https://www.arduino.cc/en/Tutorial/HomePage
+If you get "Upload finished" without any errors the Arduino IDE and the MKS v1.3 board are communicating.
+Under Tools-> Board -> Arduino 2560 Mega or 2560 Mega (This may differ depending on version of Arduino IDE)
+
+Upload all the required Add-On that is found in the Marlin ArduinoAddons directory.
+
+Install the USB cable ONLY!!  No 24V power
+
+Open the Marlin.ino
+
+You will get alot of tabs in the Arduino IDE
+
+(Picture)
+
+
+'''Baudrate'''
+
+Start by installing the adjusting the baudrate
+
+The baudrate is default 250000 Baud. The original RB is 115200 Baud.
+
+There is 2 possible ways to do this
+* Adjust the Firmware
+* Configure the Software
+
+This example is how tho adjust the Firmware.
+
+Search for this in configuration.h (row 37-40)
+
+{| class="wikitable"
+|-
+| 
+''// This determines the communication speed of the printer'' <br>
+'' #define BAUDRATE 115200''
+|}
+
+
+
+'''Board'''
+
+
+
+The available boards can be found in the tab ''boards.h''
+the boards are defined by a "name". The intressting part in boards.h is
+
+{| class="wikitable"
+|-
+| 
+'' #define BOARD_RAMPS_13_EFB      33   // RAMPS 1.3 / 1.4 (Power outputs: Extruder, Fan, Bed)'' <br>
+'' #define BOARD_RAMPS_13_EEB      34   // RAMPS 1.3 / 1.4 (Power outputs: Extruder0, Extruder1, Bed)'' <br>
+'' #define BOARD_RAMPS_13_EFF      35   // RAMPS 1.3 / 1.4 (Power outputs: Extruder, Fan, Fan)'' <br>
+'' #define BOARD_RAMPS_13_EEF      36   // RAMPS 1.3 / 1.4 (Power outputs: Extruder0, Extruder1, Fan)'' <br>
+|}
+
+Find a "name" that may fit like ''BOARD_RAMPS_13_EEB''. 
+
+
+Change the row in configuration.h (row 44-49)
+
+{| class="wikitable"
+|-
+| 
+''// The following define selects which electronics board you have. <br>
+''// Please choose the name from boards.h that matches your setup <br>
+'' #ifndef MOTHERBOARD <br>
+''  #define MOTHERBOARD BOARD_RAMPS_13_EEB <br>
+'' #endif <br>
+|}
+
+
+
+
+'''LCD'''
+
+
+The LCD is choosen from this rows in the configuration.h tab (row 539 - 708).
+
+
+(picture of FULL GRAPHIC Smart Controller )
+
+{| class="wikitable"
+|-
+| 
+''// The RepRapDiscount FULL GRAPHIC Smart Controller (quadratic white PCB)'' <br>
+''// http://reprap.org/wiki/RepRapDiscount_Full_Graphic_Smart_Controller ''<br>
+''//'' <br>
+''// ==> REMEMBER TO INSTALL U8glib to your ARDUINO library folder: http://code.google.com/p/u8glib/wiki/u8glib'' <br>
+'' #define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER ''<br>
+''
+
+|}
+
+
+Be sure that there is ONLY one LCD defined. Defining the LCD is simply by removing the // before the #define and convert a ''comment'' to a ''preprocessor command''.
+
+
+If the cables are correct installed you should get a picture like this.
+
+(picture of Marlin start page in LCD)
+
+Test to gently warm the thermistor. You should se a temperature that is changing.
+
+This video may be helpful: https://www.youtube.com/watch?v=H3wj9l1hvVw
+
+
+
+
+
+
+'''Temperature sensors'''
+
+In the configuration.h (row 69-110) you find how to setup the temperature sensors.
+(=====================HELP!!!  I do not remember the original RB sensor value)
+The rigidbot original used a sensor of type XXX for the extruder(s) and sensor of type YYY for the Heatbed. 
+I have changed thermistors to:
+* Extruder 100K thermistor - ATC Semitec 104GT-2 
+- this is sensortype 5 
+* Heatbed  100k thermistor - best choice for EPCOS 100k 
+- this is sensortype 1  
+
+It is not important to change the thermistor to make the MKS board work. You have to find the type of sensor that you use in the list
+
+
+
+{| class="wikitable"
+|-
+| 
+''//==========================================================================='' <br>
+''//=============================Thermal Settings  ============================'' <br>
+''//==========================================================================='' <br>
+''//'' <br>
+''//--NORMAL IS 4.7kohm PULLUP!-- 1kohm pullup can be used on hotend sensor, using correct resistor and table'' <br>
+''//'' <br>
+''//// Temperature sensor settings:'' <br>
+''// -2 is thermocouple with MAX6675 (only for sensor 0)'' <br>
+''// -1 is thermocouple with AD595'' <br>
+''// 0 is not used'' <br>
+''// 1 is 100k thermistor - best choice for EPCOS 100k (4.7k pullup)'' <br>
+''// 2 is 200k thermistor - ATC Semitec 204GT-2 (4.7k pullup)'' <br>
+''// 3 is Mendel-parts thermistor (4.7k pullup)'' <br>
+''// 4 is 10k thermistor !! do not use it for a hotend. It gives bad resolution at high temp. !!'' <br>
+''// 5 is 100K thermistor - ATC Semitec 104GT-2 (Used in ParCan & J-Head) (4.7k pullup)'' <br>
+''// 6 is 100k EPCOS - Not as accurate as table 1 (created using a fluke thermocouple) (4.7k pullup)'' <br>
+''// 7 is 100k Honeywell thermistor 135-104LAG-J01 (4.7k pullup)'' <br>
+''// 71 is 100k Honeywell thermistor 135-104LAF-J01 (4.7k pullup)'' <br>
+''// 8 is 100k 0603 SMD Vishay NTCS0603E3104FXT (4.7k pullup)'' <br>
+''// 9 is 100k GE Sensing AL03006-58.2K-97-G1 (4.7k pullup)'' <br>
+''// 10 is 100k RS thermistor 198-961 (4.7k pullup)'' <br>
+''// 11 is 100k beta 3950 1% thermistor (4.7k pullup)'' <br>
+''// 12 is 100k 0603 SMD Vishay NTCS0603E3104FXT (4.7k pullup) (calibrated for Makibox hot bed)'' <br>
+''// 13 is 100k Hisens 3950  1% up to 300°C for hotend "Simple ONE " & "Hotend "All In ONE" '' <br>
+''// 20 is the PT100 circuit found in the Ultimainboard V2.x'' <br>
+''// 60 is 100k Maker's Tool Works Kapton Bed Thermistor beta=3950'' <br>
+''//'' <br>
+''//    1k ohm pullup tables - This is not normal, you would have to have changed out your 4.7k for 1k'' <br>
+''//                          (but gives greater accuracy and more stable PID)'' <br>
+''// 51 is 100k thermistor - EPCOS (1k pullup)'' <br>
+''// 52 is 200k thermistor - ATC Semitec 204GT-2 (1k pullup)'' <br>
+''// 55 is 100k thermistor - ATC Semitec 104GT-2 (Used in ParCan & J-Head) (1k pullup)'' <br>
+''//'' <br>
+''// 1047 is Pt1000 with 4k7 pullup'' <br>
+''// 1010 is Pt1000 with 1k pullup (non standard)'' <br>
+''// 147 is Pt100 with 4k7 pullup'' <br>
+''// 110 is Pt100 with 1k pullup (non standard)'' <br>
+'' '' <br>
+'' #define TEMP_SENSOR_0 5 '' <br>
+'' #define TEMP_SENSOR_1 5 '' <br>
+'' #define TEMP_SENSOR_2 0 '' <br>
+'' #define TEMP_SENSOR_BED 1 '' <br>
+|}
+
+Translated to human text this configuration is
+* Extruder 0 uses a sensor of type 5 (100K thermistor - ATC Semitec 104GT-2)
+* Extruder 1 uses a sensor of type 5
+* There is no redundant tempsensor.
+* The heated bed uses tempsensor of type 1 (100k thermistor - best choice for EPCOS 100k)
+
+
+'''Thermal Runaway Protection'''
+
+This is a good thing to have. Thermistors are fragile and this protects the 3D printer from starting a fire.
+
+In the configuration.h (row 225 - 261) you can enable the thermal runaway protection. 
+
+
+{| class="wikitable"
+|-
+| 
+''/*================== Thermal Runaway Protection ============================== '' <br>
+''This is a feature to protect your printer from burn up in flames if it has'' <br>
+''a thermistor coming off place (this happened to a friend of mine recently and'' <br>
+''motivated me writing this feature).'' <br>
+'' '' <br>
+''The issue: If a thermistor come off, it will read a lower temperature than actual.'' <br>
+''The system will turn the heater on forever, burning up the filament and anything'' <br>
+''else around.'' <br>
+'' '' <br>
+''After the temperature reaches the target for the first time, this feature will '' <br>
+''start measuring for how long the current temperature stays below the target '' <br>
+''minus _HYSTERESIS (set_temperature - THERMAL_RUNAWAY_PROTECTION_HYSTERESIS).'' <br>
+'' '' <br>
+''If it stays longer than _PERIOD, it means the thermistor temperature'' <br>
+''cannot catch up with the target, so something *may be* wrong. Then, to be on the'' <br>
+''safe side, the system will he halt.'' <br>
+'' '' <br>
+''Bear in mind the count down will just start AFTER the first time the '' <br>
+''thermistor temperature is over the target, so you will have no problem if'' <br>
+''your extruder heater takes 2 minutes to hit the target on heating.'' <br>
+'' '' <br>
+'' */ '' <br>
+''// If you want to enable this feature for all your extruder heaters,'' <br>
+''// uncomment the 2 defines below: '' <br>
+'' '' <br>
+''// Parameters for all extruder heaters '' <br>
+'' #define THERMAL_RUNAWAY_PROTECTION_PERIOD 40 //in seconds '' <br>
+'' #define THERMAL_RUNAWAY_PROTECTION_HYSTERESIS 6 // in degree Celsius '' <br>
+'' '' <br>
+''// If you want to enable this feature for your bed heater, '' <br>
+''// uncomment the 2 defines below: '' <br>
+'' '' <br>
+''// Parameters for the bed heater '' <br>
+'' #define THERMAL_RUNAWAY_PROTECTION_BED_PERIOD 20 //in seconds '' <br>
+'' #define THERMAL_RUNAWAY_PROTECTION_BED_HYSTERESIS 4 // in degree Celsius '' <br>
+''//=========================================================================== '' <br>
+
+|}
+
+
+I have changed the THERMAL_RUNAWAY_PROTECTION_HYSTERESIS to 6C and the THERMAL_RUNAWAY_PROTECTION_BED_HYSTERESIS to 4C. This must be tested. If the value(s) are to low and the heatercartridge in the extruder is effective even 6C is a bit low. If you have a well isolated heatbed, 4C is a bit low. Start with setting the values to low and heatup the 3D printer. If you get the warning you got a to low value, increase with 1C and test again.
+Using a enclosure of the 3D printer will effect this. Heating inside an enclosure will be faster = adjust the values.
+
+
+
+
+
+'''Endstop'''
+
+Connect the endstop cables.
+
+<span style="color:red">
+Be sure that the microswitch dont short 5V to ground when activated. Test this before connecting using a voltmeter and the connectiontest ("buzzer"). Activation of microswitch should connect sense to GND.
+</span> 
+It is possible to test the endstops even if the MKS board is only connected to the USB.
+
+
+'''The EndStop Tester'''
+You can send the M119 command to the printer using a simple RS-232 terminal. (like old hyperterminal)
+
+Many printercontrol softwares have a send command option.
+
+When the command is entered the status shows up. It reports all 6 EndStops and Open is an untriggered Endstop an The activated is reported as TRIGGERED.
+
+Using a program and send a command to get the report only shows the status when the command was received. A new command must be sent after each report.
+
+I have made a small program for Windows that shows the EndStop status almost in real-time. 
+
+<gallery mode=packed widths=240px heights=240px>
+File:3D_Printer_EndStop_Tester.jpg|Snapshot of the EndStop Tester program
+</gallery>
+
+The file is available as a Zip. Simply unzip into a folder and run.
+The program can be found at [http://rigidtalk.com/wiki/index.php?title=File:3D_Printer_Endstop_v1.0.zip 3D Printer EndStop Tester]
+
+
+
+
+'''Connect the 24V power '''
+
+Disconnect the USB.
+Connect the PSU 24V with the mains not connected to the PSU. Be careful taht 24V+ and 24V Gnd is connected. 
+Power on the PSU and the LCD should be blue and then show the marlin welcome picture.
+
+
+
+'''Connect Stepper motors'''
+
+Connect just one stepper motor and start with X then Y. Position the X and Y in the middle.
+Use a program that are able to send manually movements to X and Y.
+
+In configuration.h it is possible to change direction of the stepper motor(s). (row 319-326)
+
+The stepper motors may rotate in the wrong direction
+{| class="wikitable"
+|-
+| 
+'' #define INVERT_X_DIR false  // for Mendel set to false, for Orca set to true '' <br>
+'' #define INVERT_Y_DIR true   // for Mendel set to true, for Orca set to false '' <br>
+'' #define INVERT_Z_DIR true   // for Mendel set to false, for Orca set to true '' <br>
+'' #define INVERT_E0_DIR false // for direct drive extruder v9 set to true, for geared extruder set to false '' <br>
+'' #define INVERT_E1_DIR false // for direct drive extruder v9 set to true, for geared extruder set to false '' <br>
+'' #define INVERT_E2_DIR false // for direct drive extruder v9 set to true, for geared extruder set to false '' <br>
+|}
+
+Test until the X and Y moves in the right direction. This is much easier than shifting the cables to the stepper motor(s)
+
+When the direction is right, try to use X Home and Y Home
+
+
+Move the Z Endstop to a position that makes contact when nozzle is at least a couple of mm above bed.
+
+Move the Z axis up a couple of mm and back again
+Do a Z Home and check that the nozzle is a couple of mm above heatbed.
+
+
+Connect the extruder without filament. Test both direction of the extruder stepper motor.
+
+
+
+
+
+''' Changing heatbed limits '''
+
+It is not possible to move to the maximum perimeter of the Heatbed with the default values in Marlin
+The limits for the heatbed is found in configuration.h (row 335-343)
+
+
+{| class="wikitable"
+|-
+| 
+'' // Travel limits after homing'' <br>
+'' #define X_MAX_POS 406'' <br>
+'' #define X_MIN_POS 0'' <br>
+'' #define Y_MAX_POS 304'' <br>
+'' #define Y_MIN_POS 0'' <br>
+'' #define Z_MAX_POS 254'' <br>
+'' #define Z_MIN_POS 0'' <br>
+|}
+
+This is the values for a Rigidbot Big. (HELP ============== What is the values for RB regular )
+
+
+
+
+
+
+
+'''Default axis steps per unit'''
+
+
+The Firmware must match the stepper motor drivers setting 
+In this guide I have installed all tree jumpers. Depending on the stepper motor driver the values is different
+The values is for DRV8825.
+The values for A4925 is exakt 50% of the shown values.
+
+This can be found in configuration.h (row 480-500)
+
+{| class="wikitable"
+|-
+| 
+''// default settings'' <br>
+'' '' <br>
+'' #define DEFAULT_AXIS_STEPS_PER_UNIT   {200,200,3200,195}   // default steps per unit for DRV8825 '' <br>
+'' #define DEFAULT_MAX_FEEDRATE          {500, 500, 5, 25}    // (mm/sec) '' <br>
+'' #define DEFAULT_MAX_ACCELERATION      {800,600,100,10000}  // X, Y, Z, E maximum start speed for accelerated moves. '' <br>
+'' '' <br>
+'' #define DEFAULT_ACCELERATION          600    // X, Y, Z and E max acceleration in mm/s^2 for printing moves'' <br>
+'' #define DEFAULT_RETRACT_ACCELERATION  1000   // X, Y, Z and E max acceleration in mm/s^2 for retracts'' <br>
+
+|}
+
+The X , Y and Z steps per mm is fixed. (X = 200 Y = 200 Z = 3200) Never change them to calibrate against an item. They are matematical.
+
+Here is one online-calculator that shows how the values are calculated. 
+http://rev22.github.io/RepRapCalculator/
+
+The Extruder steps per mm has to be calibrated. Here is one guide how to do this. https://www.youtube.com/watch?v=YUPfBJz3I6Y 
+
+Use the same calculator for extruderstep and update the Firmware and upload.  
+
+
+The Max feedrate, Max acceleration, default acceleration and default retraction acceleration is values that worked for me.
+
+I have some testing with Jerk values
+
+{| class="wikitable"
+|-
+| 
+'' #define DEFAULT_XYJERK                5.0    // (mm/sec) '' <br>
+'' #define DEFAULT_ZJERK                 0.4    // (mm/sec) '' <br>
+'' #define DEFAULT_EJERK                 5.0    // (mm/sec) '' <br>
+|}
+
+
+Tom Sanlander have a video that explains how this works. https://www.youtube.com/watch?v=7HsIZuj9vOs
+
+
+
+ 
+
+
+
+== TO BE CONTINUED ==
+
+
+MKS Gen V1.1 works with 24V, so no soldering required!
+
+Please follow wiring information given in this WIKI:
+
+http://reprap.org/wiki/MKS_GEN_V1.1
+
+Sources:
+http://www.banggood.com/buy/MKS.html
+
+[http://www.makerbase.com.cn/en/product/detail.php/id-10.html]
